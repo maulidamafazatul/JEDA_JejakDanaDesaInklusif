@@ -6,9 +6,9 @@ Karya lomba Web Application Techcomfest 2027 · Sub-Tema 1: Smart Governance & P
 
 
 | Tim | BIRU |
+ 
 | Asal institusi |Universitas Muhammadiyah Jember |
-| Web yang sudah di-hosting ||
-| Video demo | |
+
 | Wilayah studi kasus | Kelurahan Karangrejo, Kecamatan Sumbersari, Kabupaten Jember |
 
 ---
