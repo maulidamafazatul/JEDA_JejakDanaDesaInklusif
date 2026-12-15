@@ -33,8 +33,8 @@
 </main>
 
 <footer class="foot">
-    <span>JejakDana · prototipe Techcomfest 2027 · Kelurahan {{ config('jejakdana.kelurahan') }}, Kec. {{ config('jejakdana.kecamatan') }}, {{ config('jejakdana.kabupaten') }}</span>
-    <span>Angka proyek adalah simulasi. <a href="{{ route('metodologi') }}">Baca metodologi</a> · <a href="{{ route('admin.login') }}">Admin</a></span>
+    <span>JejakDana · Kelurahan {{ config('jejakdana.kelurahan') }}, Kec. {{ config('jejakdana.kecamatan') }}, {{ config('jejakdana.kabupaten') }}</span>
+    <span><a href="{{ route('metodologi') }}">Baca metodologi</a> · <a href="{{ route('admin.login') }}">Admin</a></span>
 </footer>
 @stack('scripts')
 </body>
