@@ -24,7 +24,10 @@ main{padding-bottom:48px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:24px}
 .card.flag,.flagbox{border-color:#F0D9A8}
 .mute{color:var(--mute)}.small{font-size:.875rem}.teal{color:var(--teal)}.warnt{color:var(--warn)}
-.hero{padding:32px 0 24px}.hero h1{margin:8px 0 12px;max-width:16ch}
+.hero{padding:48px 40px;margin-top:8px;margin-bottom:24px;border-radius:16px;color:#fff;background:linear-gradient(90deg,rgba(18,38,58,.88) 0%,rgba(18,38,58,.55) 55%,rgba(18,38,58,.25) 100%),url('/img/hero-desa-1600.webp') center 65%/cover,var(--navy)}
+.hero h1{margin:8px 0 12px;max-width:16ch}
+.hero .lead,.hero .mute{color:#E3ECE8}
+.hero .btn.ghost{color:#fff;border-color:#fff}.hero .btn.ghost:hover{background:rgba(255,255,255,.15);color:#fff}
 .lead{font-size:1.1rem;color:var(--mute);max-width:62ch;margin:8px 0 16px}
 .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .chip{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--teal-l);color:var(--teal-d)}
@@ -97,10 +100,25 @@ a.trow.plain:hover{color:var(--teal)}
 .pin{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:700;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);background:var(--teal)}
 .pin.t1{background:#55626F}.pin.t4{background:var(--navy)}
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;padding-bottom:32px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
+
+/* ===== Animasi ===== */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.tampil{opacity:1;transform:none}
+.btn{transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.proyek-card,.stage{transition:border-color .2s,transform .2s,box-shadow .2s}
+.proyek-card:hover,.stage:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(18,38,58,.08)}
+@keyframes isi{from{width:0}}
+.bar i{animation:isi 1s ease-out}
+
 @media (max-width:900px){
  .metrics,.grid3,.cols,.detail,.mapwrap,.vs,.two,.stages{grid-template-columns:1fr}
  .lrow{grid-template-columns:1fr}
  .brow{grid-template-columns:1fr 44px}.brow span{grid-column:1/-1}
  .peta{height:420px}
+ .hero{padding:32px 20px;background:linear-gradient(180deg,rgba(18,38,58,.85),rgba(18,38,58,.6)),url('/img/hero-desa-800.webp') center/cover,var(--navy)}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+ *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ .js .reveal{opacity:1;transform:none}
+}

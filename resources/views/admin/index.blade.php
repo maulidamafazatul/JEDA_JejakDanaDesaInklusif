@@ -3,7 +3,10 @@
 @section('title', 'Admin')
 @section('content')
 <div class="split"><h1 class="h1s">Panel admin</h1>
-    <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="btn ghost" type="submit">Keluar</button></form></div>
+    <div class="row">
+        <a class="btn ghost" href="{{ route('admin.akun') }}">Akun</a>
+        <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="btn ghost" type="submit">Keluar</button></form>
+    </div></div>
 <section class="card">
     <div class="split"><h2>Laporan warga</h2><a class="btn" href="{{ route('admin.laporan', ['status' => 'menunggu']) }}">{{ $menunggu }} menunggu verifikasi</a></div>
 </section>

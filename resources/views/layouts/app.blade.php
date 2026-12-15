@@ -12,6 +12,7 @@
 @stack('head')
 </head>
 <body>
+@php($isAdmin = session()->has('admin_id'))
 <a class="skip" href="#isi">Langsung ke isi</a>
 <header class="nav">
     <a class="brand" href="{{ route('beranda') }}"><span class="mark" aria-hidden="true">J</span>JejakDana</a>
@@ -22,19 +23,31 @@
         <a href="{{ route('laporan.index') }}" @class(['on' => request()->routeIs('laporan.index', 'laporan.lacak')])>Laporan warga</a>
         <a href="{{ route('metodologi') }}" @class(['on' => request()->routeIs('metodologi')])>Metodologi</a>
     </nav>
-    <a class="btn" href="{{ route('laporan.create') }}">Lapor temuan</a>
+    @if ($isAdmin)
+        {{-- Admin kelurahan: tidak mengirim laporan, hanya memverifikasi --}}
+        <a class="btn" href="{{ route('admin.index') }}">Panel admin</a>
+    @else
+        {{-- Warga (tanpa login) --}}
+        <a class="btn" href="{{ route('laporan.create') }}">Lapor temuan</a>
+    @endif
 </header>
 
 <main id="isi">
-    @if (session('ok'))
-        <div class="flash" role="status">{{ session('ok') }}</div>
+    @if ($pesan = session('ok') ?? session('status'))
+        <div class="flash" role="status">{{ $pesan }}</div>
     @endif
     @yield('content')
 </main>
 
 <footer class="foot">
     <span>JejakDana · prototipe Techcomfest 2027 · Kelurahan {{ config('jejakdana.kelurahan') }}, Kec. {{ config('jejakdana.kecamatan') }}, {{ config('jejakdana.kabupaten') }}</span>
-    <span>Angka proyek adalah simulasi. <a href="{{ route('metodologi') }}">Baca metodologi</a> · <a href="{{ route('admin.login') }}">Admin</a></span>
+    <span>Angka proyek adalah simulasi. <a href="{{ route('metodologi') }}">Baca metodologi</a> ·
+        @if ($isAdmin)
+            <a href="{{ route('admin.index') }}">Panel admin</a>
+        @else
+            <a href="{{ route('admin.login') }}">Admin</a>
+        @endif
+    </span>
 </footer>
 @stack('scripts')
 </body>
