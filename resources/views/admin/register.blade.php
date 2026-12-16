@@ -208,6 +208,7 @@
 @endpush
 
 @section('content')
+  @include('partials.kembali', ['url' => route('admin.login'), 'label' => 'Kembali ke Halaman Masuk'])
   <div class="lg-wrap">
     <div class="lg-card">
       <div class="lg-head">

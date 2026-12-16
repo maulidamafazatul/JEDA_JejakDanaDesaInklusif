@@ -198,6 +198,7 @@
 @endpush
 
 @section('content')
+  @include('partials.kembali', ['url' => route('beranda'), 'label' => 'Kembali ke Beranda'])
   <div class="lg-wrap">
     <div class="lg-card">
       <div class="lg-head">

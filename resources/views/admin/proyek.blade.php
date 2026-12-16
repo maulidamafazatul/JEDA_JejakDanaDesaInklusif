@@ -307,4 +307,24 @@
       </div>
     </div>
   </div>
+  <form class="card form" method="post" action="{{ route('admin.proyek.destroy', $proyek) }}"
+    style="border-color:#E8B4AC;margin-top:24px"
+    onsubmit="return confirm('Hapus proyek ini beserta semua dokumen, termin, dan laporan warganya? Tindakan ini tidak bisa dibatalkan.')">
+    @csrf
+    @method('DELETE')
+    <h2 style="color:#8a2a1c">Hapus proyek</h2>
+    <p class="mute small" style="margin:0">
+      Proyek akan hilang dari halaman publik. Ikut terhapus:
+      {{ $proyek->tahap->count() }} tahap, {{ $proyek->dokumen->count() }} dokumen,
+      {{ $proyek->termin->count() }} termin, dan {{ $proyek->laporan()->count() }} laporan warga.
+      Tindakan ini tidak bisa dibatalkan.
+    </p>
+    <label>Ketik <b>HAPUS</b> untuk mengonfirmasi
+      <input name="konfirmasi" autocomplete="off" required placeholder="HAPUS" aria-describedby="err-hapus">
+      @error('konfirmasi')
+        <span class="err" id="err-hapus">{{ $message }}</span>
+      @enderror
+    </label>
+    <button class="btn" type="submit" style="background:#B3352A;align-self:flex-start">Hapus proyek permanen</button>
+  </form>
 @endsection

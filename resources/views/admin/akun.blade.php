@@ -297,7 +297,7 @@
 
 @section('content')
   <div class="ak-wrap">
-    <a class="ak-back" href="{{ route('admin.index') }}">&larr; Kembali</a>
+    @include('partials.kembali', ['url' => route('admin.index'), 'label' => 'Kembali ke Panel Admin'])
 
     <section class="ak-card">
       <div class="ak-head">

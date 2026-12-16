@@ -1,8 +1,12 @@
 @extends('layouts.app')
 @section('title', 'Admin: laporan')
 @section('content')
-<p class="mute small"><a href="{{ route('admin.index') }}">Panel admin</a> / Laporan</p>
-<h1 class="h1s">Verifikasi laporan</h1>
+@include('partials.kembali', ['url' => route('admin.index'), 'label' => 'Kembali ke Panel Admin'])
+<div class="page-head">
+    <p class="breadcrumb"><a href="{{ route('admin.index') }}">Panel admin</a> <span aria-hidden="true">/</span> <span>Laporan</span></p>
+    <h1 class="h1s">Verifikasi laporan</h1>
+    <p class="lead">Periksa bukti lapangan warga, ubah status verifikasi, dan kirim tanggapan resmi kelurahan.</p>
+</div>
 <nav class="tabs" aria-label="Filter status">
     <a @class(['on' => ! $status]) href="{{ route('admin.laporan') }}">Semua</a>
     @foreach (\App\Models\Laporan::STATUS as $s)

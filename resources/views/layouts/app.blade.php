@@ -107,7 +107,7 @@
 </head>
 
 <body>
-  @php($isAdmin = session()->has('is_petugas_kelurahan') || session()->has('admin_id'))
+  @php($isAdmin = session()->has('admin_id'))
 
   {{-- ============================================================
      GANTI LOGO DI SINI SAJA.

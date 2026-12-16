@@ -411,6 +411,7 @@
 
 @section('content')
   <div class="mt-wrap">
+    @include('partials.kembali', ['url' => route('beranda'), 'label' => 'Kembali ke Beranda'])
     <header class="mt-hero page-head">
       <p class="mt-eyebrow">Metodologi</p>
       <h1 class="h1s">Dari mana data ini?</h1>

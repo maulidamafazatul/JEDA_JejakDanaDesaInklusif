@@ -29,7 +29,7 @@ Route::view('/metodologi', 'metodologi')->name('metodologi');
 
 // ===== ADMIN KELURAHAN =====
 Route::prefix('admin')->name('admin.')->group(function () {
-    // Login terpisah dari warga (satu kata sandi bersama petugas kelurahan)
+    // Login staf: username + kata sandi bersama (disimpan di database)
     Route::get('/masuk', [AuthKelurahanController::class, 'showLoginForm'])->name('login');
     Route::post('/masuk', [AuthKelurahanController::class, 'login'])->middleware('throttle:5,1')->name('login.post');
 
@@ -48,6 +48,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/proyek', [AdminController::class, 'proyekStore'])->name('proyek.store');
         Route::get('/proyek/{proyek}', [AdminController::class, 'proyek'])->name('proyek');
         Route::patch('/proyek/{proyek}', [AdminController::class, 'proyekUpdate'])->name('proyek.update');
+        Route::delete('/proyek/{proyek}', [AdminController::class, 'proyekDestroy'])->name('proyek.destroy');
         Route::post('/proyek/{proyek}/dokumen', [AdminController::class, 'dokumenStore'])->name('dokumen.store');
         Route::post('/proyek/{proyek}/termin', [AdminController::class, 'terminStore'])->name('termin.store');
         Route::patch('/proyek/{proyek}/termin/{termin}', [AdminController::class, 'terminUpdate'])->name('termin.update');

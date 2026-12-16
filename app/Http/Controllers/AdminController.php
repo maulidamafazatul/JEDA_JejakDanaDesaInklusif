@@ -12,38 +12,11 @@ use App\Models\Tahap;
 use App\Models\Termin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class AdminController extends Controller
 {
-    public function loginForm()
-    {
-        return view('admin.login');
-    }
-
-    public function login(Request $request)
-    {
-        $kunci = (string) config('jejakdana.admin_password');
-        $input = (string) $request->input('password');
-
-        if ($kunci !== '' && hash_equals($kunci, $input)) {
-            $request->session()->regenerate();
-            $request->session()->put('jejak_admin', true);
-
-            return redirect()->route('admin.index');
-        }
-
-        return back()->withErrors(['password' => 'Kata sandi salah, atau ADMIN_PASSWORD belum diisi di berkas .env.']);
-    }
-
-    public function logout(Request $request)
-    {
-        $request->session()->forget('jejak_admin');
-        $request->session()->regenerate();
-
-        return redirect()->route('beranda');
-    }
-
     public function index()
     {
         return view('admin.index', [
@@ -224,6 +197,35 @@ class AdminController extends Controller
         });
 
         return back()->with('ok', 'Data proyek "'.$proyek->nama.'" berhasil diperbarui.');
+    }
+
+    /** Hapus proyek permanen beserta tahap, dokumen, termin, dan laporan warganyaa (foto ikut dihapus). */
+    public function proyekDestroy(Request $request, Proyek $proyek)
+    {
+        $request->validate([
+            'konfirmasi' => ['required', 'in:HAPUS'],
+        ], [
+            'konfirmasi.required' => 'Ketik HAPUS untuk mengonfirmasi penghapusan.',
+            'konfirmasi.in' => 'Konfirmasi salah. Ketik HAPUS (huruf besar semua).',
+        ]);
+
+        $nama = $proyek->nama;
+        $foto = Laporan::where('proyek_id', $proyek->id)->whereNotNull('foto')->pluck('foto')->all();
+
+        DB::transaction(function () use ($proyek) {
+            Laporan::where('proyek_id', $proyek->id)->delete();
+            Termin::where('proyek_id', $proyek->id)->delete();
+            Dokumen::where('proyek_id', $proyek->id)->delete();
+            Tahap::where('proyek_id', $proyek->id)->delete();
+            $proyek->delete();
+        });
+
+        if ($foto) {
+            Storage::disk('public')->delete($foto);
+        }
+
+        return redirect()->route('admin.index')
+            ->with('ok', 'Proyek "'.$nama.'" beserta dokumen, termin, dan laporan warganya sudah dihapus.');
     }
 
     public function dokumenStore(Request $request, Proyek $proyek)

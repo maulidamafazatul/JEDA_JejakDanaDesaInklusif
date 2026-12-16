@@ -6,9 +6,6 @@ return [
     'kabupaten' => 'Jember',
     'tahun' => 2026,
 
-    // Isi ADMIN_PASSWORD di .env. Jika kosong, login admin dinonaktifkan.
-    'admin_password' => env('ADMIN_PASSWORD'),
-
     'tahap' => [1 => 'Rencana', 2 => 'Vendor', 3 => 'Fisik', 4 => 'Uji Publik'],
 
     // Dokumen yang wajib ada sebelum proyek boleh pindah ke tahap berikutnya.
