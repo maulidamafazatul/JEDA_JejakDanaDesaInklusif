@@ -3,48 +3,67 @@
 
 @push('head')
 <style>
-    .mt-wrap { max-width: 1100px; margin: 0 auto; }
-    .mt-hero { max-width: 680px; margin-bottom: 32px; }
-    .mt-eyebrow { margin: 0 0 8px; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #0b6b5c; }
+    .mt-wrap { width: 100%; max-width: none; margin: 0; }
+    .mt-hero { max-width: none; margin-bottom: 24px; }
+    .mt-eyebrow { margin: 0 0 8px; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #0b6b5c; }
     .mt-hero h1 { margin: 0 0 10px; }
-    .mt-lead { margin: 0; font-size: 1.05rem; line-height: 1.6; color: #5b6b78; }
+    .mt-lead { margin: 0; font-size: 1.02rem; line-height: 1.6; color: #2c3e47; max-width: 72ch; }
 
-    .mt-sec { margin-top: 44px; }
-    .mt-sec-head { margin-bottom: 18px; }
-    .mt-sec-head h2 { margin: 0 0 4px; font-size: 1.35rem; color: #12263a; }
-    .mt-sec-head p { margin: 0; color: #5b6b78; line-height: 1.55; max-width: 720px; }
+    .mt-sec { margin-top: 24px; }
+    .mt-sec-head {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e1eae7;
+    }
+    .mt-sec-head h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: #12263a;
+    }
+    .mt-sec-head h2::before {
+      content: "";
+      flex: none;
+      width: 5px;
+      height: 20px;
+      border-radius: 3px;
+      background: #0b6b5c;
+    }
+    .mt-sec-head p { margin: 0; color: #2c3e47; line-height: 1.55; max-width: 72ch; font-size: .98rem; }
 
     /* ===== Kartu sumber data ===== */
-    .mt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .mt-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 24px; background: #fff; border: 1px solid rgba(18, 38, 58, .10); border-radius: 20px; box-shadow: 0 1px 2px rgba(18, 38, 58, .04), 0 16px 40px -24px rgba(18, 38, 58, .28); transition: transform .2s, box-shadow .2s; }
+    .mt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .mt-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 24px; background: #fff; border: 1px solid #d5e1dd; border-radius: 14px; box-shadow: 0 6px 22px rgba(16, 42, 52, .06); transition: transform .2s, box-shadow .2s; }
     .mt-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--ac, #0b6b5c); }
-    .mt-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(18, 38, 58, .04), 0 22px 44px -22px rgba(18, 38, 58, .35); }
-    .mt-card.simulasi { --ac: #d9a21b; --acbg: #fdf4dc; --acfg: #8a6200; }
-    .mt-card.resmi { --ac: #2f7f9e; --acbg: #e5f1f6; --acfg: #1f607a; }
-    .mt-card.riil { --acbg: #e8f3f0; --acfg: #0b6b5c; }
-    .mt-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--acbg); color: var(--acfg); }
+    .mt-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(16, 42, 52, .12); }
+    .mt-card.simulasi { --ac: #d9a21b; --acbg: #fdf4dc; --acfg: #7a4300; }
+    .mt-card.resmi { --ac: #2f7f9e; --acbg: #e5f1f6; --acfg: #184e63; }
+    .mt-card.riil { --acbg: #e8f3f0; --acfg: #084c41; }
+    .mt-ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--acbg); color: var(--acfg); }
     .mt-ico svg { width: 23px; height: 23px; }
-    .mt-tag { align-self: flex-start; padding: 3px 11px; border-radius: 999px; background: var(--acbg); color: var(--acfg); font-size: .78rem; font-weight: 600; }
-    .mt-card h3 { margin: 0; font-size: 1.2rem; color: #12263a; }
-    .mt-card p { margin: 0; color: #5b6b78; line-height: 1.65; font-size: .95rem; }
+    .mt-tag { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: var(--acbg); color: var(--acfg); font-size: .8rem; font-weight: 700; }
+    .mt-card h3 { margin: 0; font-size: 1.15rem; color: #12263a; }
+    .mt-card p { margin: 0; color: #2c3e47; line-height: 1.6; font-size: .95rem; }
 
     /* ===== Label harga ===== */
-    .mt-panel { background: #fff; border: 1px solid rgba(18, 38, 58, .10); border-radius: 20px; padding: 28px 28px 24px; box-shadow: 0 1px 2px rgba(18, 38, 58, .04), 0 16px 40px -24px rgba(18, 38, 58, .28); }
+    .mt-panel { background: #fff; border: 1px solid #d5e1dd; border-radius: 14px; padding: 24px; box-shadow: 0 6px 22px rgba(16, 42, 52, .06); }
     .mt-scale { display: flex; height: 14px; border-radius: 999px; overflow: hidden; gap: 3px; margin-bottom: 10px; }
     .mt-scale i { display: block; }
     .mt-scale .s1 { flex: 25; background: #0b6b5c; }
     .mt-scale .s2 { flex: 35; background: #e0a82e; }
     .mt-scale .s3 { flex: 40; background: #c4543f; }
-    .mt-ticks { display: flex; justify-content: space-between; font-size: .8rem; color: #7a8893; margin-bottom: 24px; font-variant-numeric: tabular-nums; }
-    .mt-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .mt-level { padding: 16px 18px; border-radius: 14px; background: #f7f9f8; border: 1px solid rgba(18, 38, 58, .07); }
-    .mt-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600; background: var(--lb); color: var(--lf); }
+    .mt-ticks { display: flex; justify-content: space-between; font-size: .84rem; font-weight: 600; color: #3d4c56; margin-bottom: 20px; font-variant-numeric: tabular-nums; }
+    .mt-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .mt-level { padding: 16px 18px; border-radius: 12px; background: #f7faf9; border: 1px solid #dde6e2; }
+    .mt-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; background: var(--lb); color: var(--lf); }
     .mt-pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ld); }
-    .mt-level.wajar { --lb: #e0f1ec; --lf: #0a5448; --ld: #0b6b5c; }
-    .mt-level.perhatian { --lb: #fdf1d3; --lf: #8a6200; --ld: #e0a82e; }
-    .mt-level.tinjau { --lb: #fbe6e1; --lf: #99392a; --ld: #c4543f; }
+    .mt-level.wajar { --lb: #e0f1ec; --lf: #084c41; --ld: #0b6b5c; }
+    .mt-level.perhatian { --lb: #fdf1d3; --lf: #7a4300; --ld: #e0a82e; }
+    .mt-level.tinjau { --lb: #fbe6e1; --lf: #8f2d1e; --ld: #c4543f; }
     .mt-level strong { display: block; margin: 12px 0 4px; font-size: 1.15rem; color: #12263a; font-variant-numeric: tabular-nums; }
-    .mt-level p { margin: 0; font-size: .9rem; line-height: 1.55; color: #5b6b78; }
+    .mt-level p { margin: 0; font-size: .92rem; line-height: 1.55; color: #2c3e47; }
 
     /* ===== Aturan tahap ===== */
     .mt-steps { list-style: none; margin: 0; padding: 0; }
@@ -67,7 +86,8 @@
 
 @section('content')
 <div class="mt-wrap">
-    <header class="mt-hero">
+    @include('partials.kembali', ['url' => route('beranda'), 'label' => 'Kembali ke Beranda'])
+    <header class="mt-hero page-head">
         <p class="mt-eyebrow">Metodologi</p>
         <h1 class="h1s">Dari mana data ini?</h1>
         <p class="mt-lead">Transparansi dimulai dari kejelasan sumber. Berikut asal data, cara membaca label harga, dan aturan tahap proyek di JejakDana.</p>
@@ -105,11 +125,11 @@
 
     {{-- Label harga --}}
     <section class="mt-sec" aria-labelledby="mt-harga">
-        <div class="mt-sec-head">
-            <h2 id="mt-harga">Cara membaca label harga</h2>
-            <p>Label dihitung dari selisih harga satuan proyek terhadap harga standar.</p>
-        </div>
         <div class="mt-panel">
+            <div class="mt-sec-head">
+                <h2 id="mt-harga">Cara membaca label harga</h2>
+                <p>Label dihitung dari selisih harga satuan proyek terhadap harga standar.</p>
+            </div>
             <div class="mt-scale" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
             <div class="mt-ticks" aria-hidden="true">
                 <span>0%</span>
@@ -139,11 +159,11 @@
 
     {{-- Aturan tahap --}}
     <section class="mt-sec" aria-labelledby="mt-tahap">
-        <div class="mt-sec-head">
-            <h2 id="mt-tahap">Aturan tahap proyek</h2>
-            <p>Sebuah proyek hanya bisa pindah ke tahap berikutnya setelah dokumen wajib tahap itu dipublikasikan.</p>
-        </div>
         <div class="mt-panel">
+            <div class="mt-sec-head">
+                <h2 id="mt-tahap">Aturan tahap proyek</h2>
+                <p>Sebuah proyek hanya bisa pindah ke tahap berikutnya setelah dokumen wajib tahap itu dipublikasikan.</p>
+            </div>
             <ol class="mt-steps">
                 @foreach (config('jejakdana.dokumen_wajib') as $n => $docs)
                     <li class="mt-step">

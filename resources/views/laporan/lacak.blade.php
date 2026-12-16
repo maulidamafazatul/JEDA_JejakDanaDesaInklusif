@@ -1,7 +1,11 @@
 @extends('layouts.app')
 @section('title', 'Lacak laporan')
 @section('content')
-<h1 class="h1s">Lacak laporan</h1>
+@include('partials.kembali', ['url' => route('laporan.index'), 'label' => 'Kembali ke Laporan Warga'])
+<div class="page-head">
+    <h1 class="h1s">Lacak laporan</h1>
+    <p class="lead">Masukkan kode pelacakan untuk melihat status verifikasi dan jawaban kelurahan.</p>
+</div>
 <form class="filters" method="get" action="{{ route('laporan.lacak') }}">
     <label class="grow">Kode laporan
         <input name="kode" value="{{ $kode }}" placeholder="JD-2026-0001" maxlength="20">

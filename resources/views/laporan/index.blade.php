@@ -44,7 +44,11 @@
 .lw-balasan p{margin:0;color:#24393f}
 </style>
 
-<h1 class="h1s">Pusat laporan warga</h1>
+@include('partials.kembali', ['url' => route('beranda'), 'label' => 'Kembali ke Beranda'])
+<div class="page-head">
+    <h1 class="h1s">Pusat laporan warga</h1>
+    <p class="lead">Pantau laporan kondisi lapangan dari warga dan tanggapan resmi kelurahan.</p>
+</div>
 <section class="metrics">
     <div class="card"><span class="mute">Total laporan</span><strong class="big">{{ $total }}</strong></div>
     <div class="card"><span class="mute">Sesuai</span><strong class="big teal">{{ $sesuai }}</strong></div>

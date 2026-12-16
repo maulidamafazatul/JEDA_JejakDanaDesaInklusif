@@ -19,15 +19,48 @@
 
 <section class="cols">
     <div class="card">
-        <h2>Serapan per bidang</h2>
-        @foreach ($bidang as $b)
-            <div class="brow">
-                <span>{{ $b->nama }}</span>
-                <div class="bar" role="img" aria-label="{{ $b->persen() }} persen"><i style="width: {{ $b->persen() }}%"></i></div>
-                <b>{{ $b->persen() }}%</b>
-            </div>
-        @endforeach
-        <p class="mute small">Angka bidang mencakup seluruh kegiatan kelurahan. Daftar proyek di bawah hanya sebagian darinya.</p>
+        <div class="split">
+            <h2>Serapan per bidang</h2>
+            <span class="mute small">Realisasi dibanding pagu anggaran</span>
+        </div>
+        <div class="bidang-list">
+            @foreach ($bidang as $b)
+                @php
+                    $persen = $b->persen();
+                    $sisa = max(0, (int) $b->pagu - (int) $b->realisasi);
+                    [$stClass, $stLabel] = $persen >= 75
+                        ? ['tinggi', 'Serapan tinggi']
+                        : ($persen >= 40 ? ['sedang', 'Sedang berjalan'] : ['awal', 'Baru dimulai']);
+                @endphp
+                <div class="bidang-item">
+                    <div class="bidang-top">
+                        <span class="bidang-name">{{ $b->nama }}</span>
+                        <div class="bidang-badges">
+                            <span class="bidang-status {{ $stClass }}">{{ $stLabel }}</span>
+                            <span class="bidang-pct">{{ $persen }}%</span>
+                        </div>
+                    </div>
+                    <div class="bar" role="img" aria-label="{{ $b->nama }}: {{ $persen }} persen terserap">
+                        <i style="width: {{ min(100, $persen) }}%"></i>
+                    </div>
+                    <div class="bidang-meta">
+                        <div>
+                            <span>Terserap (Realisasi)</span>
+                            <strong>{{ Fmt::rp($b->realisasi) }}</strong>
+                        </div>
+                        <div>
+                            <span>Total Pagu</span>
+                            <strong>{{ Fmt::rp($b->pagu) }}</strong>
+                        </div>
+                        <div>
+                            <span>Sisa Anggaran</span>
+                            <strong>{{ Fmt::rp($sisa) }}</strong>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+        <p class="mute small" style="margin-top:14px;margin-bottom:0">Angka bidang mencakup seluruh kegiatan kelurahan. Daftar proyek di bawah hanya sebagian darinya.</p>
     </div>
     <div class="card">
         <h2>Perlu perhatian</h2>
@@ -45,7 +78,7 @@
     </div>
 </section>
 
-<section class="card">
+<section class="card beranda-stages">
     <h2>Posisi {{ $proyek->count() }} proyek menurut tahap</h2>
     <div class="stages">
         @foreach (config('jejakdana.tahap') as $n => $nama)
