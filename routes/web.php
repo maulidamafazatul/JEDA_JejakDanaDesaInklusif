@@ -44,9 +44,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('index');
         Route::get('/laporan', [AdminController::class, 'laporan'])->name('laporan');
         Route::patch('/laporan/{laporan}', [AdminController::class, 'laporanUpdate'])->name('laporan.update');
+        Route::get('/proyek/baru', [AdminController::class, 'proyekCreate'])->name('proyek.create');
+        Route::post('/proyek', [AdminController::class, 'proyekStore'])->name('proyek.store');
         Route::get('/proyek/{proyek}', [AdminController::class, 'proyek'])->name('proyek');
+        Route::patch('/proyek/{proyek}', [AdminController::class, 'proyekUpdate'])->name('proyek.update');
         Route::post('/proyek/{proyek}/dokumen', [AdminController::class, 'dokumenStore'])->name('dokumen.store');
         Route::post('/proyek/{proyek}/termin', [AdminController::class, 'terminStore'])->name('termin.store');
+        Route::patch('/proyek/{proyek}/termin/{termin}', [AdminController::class, 'terminUpdate'])->name('termin.update');
         Route::post('/proyek/{proyek}/maju', [AdminController::class, 'tahapMaju'])->name('tahap.maju');
 
         // Akun admin

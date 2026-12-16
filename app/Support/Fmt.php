@@ -5,8 +5,11 @@ namespace App\Support;
 class Fmt
 {
     /** Ringkas: Rp1,45 M, Rp123,75 Jt, Rp950.000 */
-    public static function rp(int|float $n): string
+    public static function rp(int|float|null $n): string
     {
+        if ($n === null) {
+            return '-';
+        }
         if ($n >= 1e9) {
             return 'Rp'.self::t($n / 1e9).' M';
         }
@@ -18,8 +21,12 @@ class Fmt
     }
 
     /** Lengkap: Rp1.826.087 */
-    public static function full(int|float $n): string
+    public static function full(int|float|null $n): string
     {
+        if ($n === null) {
+            return '-';
+        }
+
         return 'Rp'.number_format($n, 0, ',', '.');
     }
 
