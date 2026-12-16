@@ -56,13 +56,6 @@
       line-height: 1.3
     }
 
-    #proyek-detail .head-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px
-    }
-
     #proyek-detail .btn-map {
       display: inline-flex;
       align-items: center;
@@ -290,11 +283,6 @@
         grid-column: 1 / -1;
         justify-self: start
       }
-
-      #proyek-detail .head-actions a {
-        width: 100%;
-        justify-content: center
-      }
     }
   </style>
 
@@ -353,20 +341,6 @@
             {{ $menunggu > 0 ? $menunggu . ' menunggu verifikasi' : 'Lokasi: ' . $proyek->lokasi }}
           </span>
         </div>
-      </div>
-
-      <div class="head-actions">
-        @if ($proyek->lat && $proyek->lng)
-          <a class="btn-map" href="{{ route('peta', ['proyek' => $proyek->slug]) }}">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
-              <circle cx="12" cy="9.5" r="2.5" />
-            </svg>
-            Lihat titik lokasi di Peta
-          </a>
-        @endif
-        <a class="btn" href="{{ route('laporan.create', ['proyek' => $proyek->slug]) }}">Kirim bukti warga</a>
       </div>
     </div>
 
