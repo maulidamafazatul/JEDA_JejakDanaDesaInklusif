@@ -173,7 +173,7 @@
 
   <footer class="foot">
     <div class="foot-inner">
-      <span>JejakDana · prototipe Techcomfest 2027 · Kelurahan {{ config('jejakdana.kelurahan') }}, Kec.
+      <span>JejakDana · prototipe Techcomfest 2027 · Kelurahan {{ config('jejakdana.kelurahan') }}, Kecamatan.
         {{ config('jejakdana.kecamatan') }}, {{ config('jejakdana.kabupaten') }}</span>
       <span class="foot-copy">&copy; {{ date('Y') }} JejakDana Biru Team</span>
     </div>

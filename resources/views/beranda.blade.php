@@ -1,10 +1,53 @@
 @use('App\Support\Fmt')
 @extends('layouts.app')
 @section('title', 'Beranda')
+
+@push('head')
+<style>
+    /* Slogan hero: dua baris, keduanya putih, baris pertama lebih besar */
+    section.hero h1.slogan {
+        max-width: none !important;
+        margin: 8px 0 0;
+        color: #fff !important;
+        line-height: 1.15;
+        letter-spacing: -.015em;
+        text-wrap: balance;
+    }
+
+    section.hero h1.slogan span {
+        display: block;
+        color: #fff !important;
+    }
+
+    /* Kalimat pertama: besar */
+    section.hero h1.slogan .slogan-1 {
+        font-size: clamp(2rem, 4.8vw, 3.9rem);
+        font-weight: 700;
+    }
+
+    /* Kalimat kedua: lebih kecil */
+    section.hero h1.slogan .slogan-2 {
+        margin-top: 8px;
+        font-size: clamp(1.3rem, 2.8vw, 2.3rem);
+        font-weight: 600;
+    }
+
+    section.hero .lead {
+        max-width: 62ch;
+        margin-top: 18px;
+    }
+</style>
+@endpush
+
 @section('content')
 <section class="hero">
-    <p class="mute">Kelurahan {{ config('jejakdana.kelurahan') }} · Kec. {{ config('jejakdana.kecamatan') }} · TA {{ config('jejakdana.tahun') }}</p>
-    <h1>Setiap rupiah <br>punya jejak.</br></h1>
+    <p class="mute">Kelurahan {{ config('jejakdana.kelurahan') }} · Kecamatan {{ config('jejakdana.kecamatan') }} · TA {{ config('jejakdana.tahun') }}</p>
+
+    <h1 class="slogan">
+        <span class="slogan-1">Setiap rupiah desa punya jejak,</span>
+        <span class="slogan-2">setiap warga berhak memantau.</span>
+    </h1>
+
     <p class="lead">Ikuti setiap proyek dari rencana sampai uji publik, lalu bandingkan dengan kondisi di lapangan.</p>
     <div class="row">
         <a class="btn" href="{{ route('proyek.index') }}">Jelajahi proyek</a>
@@ -62,6 +105,7 @@
         </div>
         <p class="mute small" style="margin-top:14px;margin-bottom:0">Angka bidang mencakup seluruh kegiatan kelurahan. Daftar proyek di bawah hanya sebagian darinya.</p>
     </div>
+
     <div class="card">
         <h2>Perlu perhatian</h2>
         @forelse ($perhatian as $p)
