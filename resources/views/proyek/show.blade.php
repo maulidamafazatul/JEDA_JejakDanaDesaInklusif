@@ -277,6 +277,7 @@
     }
 
     @media (max-width:560px) {
+
       #proyek-detail .status-strip,
       #proyek-detail .rab-grid {
         grid-template-columns: minmax(0, 1fr)
@@ -300,10 +301,10 @@
 
   @php
     $tahapArti = [
-      1 => 'Perencanaan anggaran & usulan warga',
-      2 => 'Penetapan pelaksana & nilai kontrak',
-      3 => 'Pekerjaan fisik sedang berjalan di lapangan',
-      4 => 'Uji publik & pemeriksaan hasil bersama warga',
+        1 => 'Perencanaan anggaran & usulan warga',
+        2 => 'Penetapan pelaksana & nilai kontrak',
+        3 => 'Pekerjaan fisik sedang berjalan di lapangan',
+        4 => 'Uji publik & pemeriksaan hasil bersama warga',
     ];
     $terserap = $proyek->terserap();
     $retensi = $proyek->retensi();
@@ -315,8 +316,6 @@
 
     <div class="page-head">
       <p class="breadcrumb">
-        <a href="{{ route('beranda') }}">Beranda</a>
-        <span aria-hidden="true">/</span>
         <a href="{{ route('proyek.index') }}">Proyek</a>
         <span aria-hidden="true">/</span>
         <span>{{ $proyek->bidang->nama }}</span>
@@ -354,20 +353,6 @@
           </span>
         </div>
       </div>
-
-      <div class="head-actions">
-        @if ($proyek->lat && $proyek->lng)
-          <a class="btn-map" href="{{ route('peta', ['proyek' => $proyek->slug]) }}">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
-              <circle cx="12" cy="9.5" r="2.5" />
-            </svg>
-            Lihat titik lokasi di Peta
-          </a>
-        @endif
-        <a class="btn" href="{{ route('laporan.create', ['proyek' => $proyek->slug]) }}">Kirim bukti warga</a>
-      </div>
     </div>
 
     <div class="detail">
@@ -375,7 +360,8 @@
 
         <section class="card">
           <h2>Jejak tahap proyek</h2>
-          <p class="mute small" style="margin-top:0">Setiap proyek melewati 4 tahap berurutan dari perencanaan hingga uji publik bersama warga.</p>
+          <p class="mute small" style="margin-top:0">Setiap proyek melewati 4 tahap berurutan dari perencanaan hingga uji
+            publik bersama warga.</p>
           <ol class="trail">
             @foreach (config('jejakdana.tahap') as $n => $nama)
               @php($tp = $proyek->tahap->firstWhere('tahap', $n))
@@ -447,7 +433,8 @@
                 <span class="mute small">Volume &amp; Harga Satuan Proyek</span>
                 <strong class="big">{{ Fmt::full($proyek->harga_satuan) }} /{{ $proyek->satuan }}</strong>
                 <span class="mute small">
-                  Volume: {{ rtrim(rtrim(number_format($proyek->volume, 2, ',', '.'), '0'), ',') }} {{ $proyek->satuan }}
+                  Volume: {{ rtrim(rtrim(number_format($proyek->volume, 2, ',', '.'), '0'), ',') }}
+                  {{ $proyek->satuan }}
                 </span>
               </div>
               <div>
@@ -459,21 +446,27 @@
             @php($selisih = $proyek->selisihHarga())
             <div class="rab-note {{ $proyek->labelClass() === 'warn' ? 'warn' : '' }}">
               @if ($selisih !== null && $selisih <= 0)
-                <strong>Penjelasan sederhana:</strong> Harga satuan proyek ini lebih rendah atau sama dengan standar acuan ({{ $selisih }}%).
+                <strong>Penjelasan sederhana:</strong> Harga satuan proyek ini lebih rendah atau sama dengan standar acuan
+                ({{ $selisih }}%).
               @elseif ($selisih !== null && $selisih <= config('jejakdana.ambang_wajar'))
-                <strong>Penjelasan sederhana:</strong> Harga satuan proyek masih dalam batas wajar (+{{ $selisih }}% dari standar acuan).
+                <strong>Penjelasan sederhana:</strong> Harga satuan proyek masih dalam batas wajar (+{{ $selisih }}%
+                dari standar acuan).
               @else
-                <strong>Perlu perhatian warga:</strong> Harga satuan lebih tinggi {{ $selisih }}% dari standar acuan. Ini sinyal awal untuk dicek bersama, bukan vonis, karena bisa dipengaruhi spesifikasi khusus di lapangan.
+                <strong>Perlu perhatian warga:</strong> Harga satuan lebih tinggi {{ $selisih }}% dari standar
+                acuan. Ini sinyal awal untuk dicek bersama, bukan vonis, karena bisa dipengaruhi spesifikasi khusus di
+                lapangan.
               @endif
             </div>
           @else
-            <p class="mute" style="margin-top:8px">Proyek ini berupa paket kegiatan menyeluruh, sehingga anggaran tidak dipecah per satuan ukuran.</p>
+            <p class="mute" style="margin-top:8px">Proyek ini berupa paket kegiatan menyeluruh, sehingga anggaran tidak
+              dipecah per satuan ukuran.</p>
           @endif
         </section>
 
         <section class="card">
           <h2>Klaim pelaksana vs kondisi lapangan</h2>
-          <p class="mute small" style="margin-top:0">Bandingkan laporan progres dari pelaksana dengan bukti foto dan catatan warga di lokasi.</p>
+          <p class="mute small" style="margin-top:0">Bandingkan laporan progres dari pelaksana dengan bukti foto dan
+            catatan warga di lokasi.</p>
           <div class="vs">
             <div class="box">
               <span class="vs-label">Klaim Pelaksana</span>
@@ -486,9 +479,11 @@
                   <div class="split">
                     <div>
                       <span class="vs-label">Kondisi Lapangan</span>
-                      <div class="mute small">Bukti warga · {{ $l->pelaporPublik() }} · {{ $l->created_at->format('d/m/Y') }}</div>
+                      <div class="mute small">Bukti warga · {{ $l->pelaporPublik() }} ·
+                        {{ $l->created_at->format('d/m/Y') }}</div>
                     </div>
-                    <span class="chip {{ $l->kesesuaian === 'sesuai' ? 'ok' : 'warn' }}">{{ $l->kesesuaianLabel() }}</span>
+                    <span
+                      class="chip {{ $l->kesesuaian === 'sesuai' ? 'ok' : 'warn' }}">{{ $l->kesesuaianLabel() }}</span>
                   </div>
                   <p>{{ $l->catatan }}</p>
                   @if ($l->foto)
@@ -532,7 +527,8 @@
           </dl>
           <div class="bar" aria-hidden="true"><i style="width: {{ min(100, $proyek->persen()) }}%"></i></div>
           @if ($proyek->lat && $proyek->lng)
-            <a class="btn-map" style="width:100%;margin-top:12px" href="{{ route('peta', ['proyek' => $proyek->slug]) }}">
+            <a class="btn-map" style="width:100%;margin-top:12px"
+              href="{{ route('peta', ['proyek' => $proyek->slug]) }}">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />

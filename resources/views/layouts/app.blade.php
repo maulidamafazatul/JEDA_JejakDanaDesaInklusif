@@ -14,6 +14,37 @@
     rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/jejakdana.css') }}">
   <style>
+    /* Footer: strip putih dipendekkan, alamat di pojok kiri, copyright di pojok kanan */
+    .foot {
+      font-size: .78rem;
+      line-height: 1.3;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      margin-top: 0;
+      min-height: 0;
+    }
+
+    .foot .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px 20px;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0 24px;
+      box-sizing: border-box;
+      text-align: left;
+    }
+
+    .foot .foot-copy {
+      margin-left: auto;
+      color: #1d5fa8;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
     /* Logo gambar di menu atas */
     .brand {
       gap: 8px;
@@ -108,8 +139,10 @@
     <div class="nav-actions">
       <a class="btn nav-cta" href="{{ route('laporan.create') }}">Lapor temuan</a>
 
-      <a href="{{ $isAdmin ? route('admin.index') : route('admin.login') }}"
-        @class(['btn-admin-icon', 'is-active' => $isAdmin || request()->routeIs('admin.login')])
+      <a href="{{ $isAdmin ? route('admin.index') : route('admin.login') }}" @class([
+          'btn-admin-icon',
+          'is-active' => $isAdmin || request()->routeIs('admin.login'),
+      ])
         title="{{ $isAdmin ? 'Panel admin kelurahan' : 'Masuk admin kelurahan' }}"
         aria-label="{{ $isAdmin ? 'Panel admin kelurahan' : 'Masuk admin kelurahan' }}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -142,15 +175,15 @@
     <div class="foot-inner">
       <span>JejakDana · prototipe Techcomfest 2027 · Kelurahan {{ config('jejakdana.kelurahan') }}, Kec.
         {{ config('jejakdana.kecamatan') }}, {{ config('jejakdana.kabupaten') }}</span>
-      <span>Angka proyek adalah simulasi. <a href="{{ route('metodologi') }}">Baca metodologi</a></span>
+      <span class="foot-copy">&copy; {{ date('Y') }} JejakDana Biru Team</span>
     </div>
   </footer>
   <script>
-    (function () {
+    (function() {
       var btn = document.getElementById('nav-toggle');
       var menu = document.getElementById('nav-menu');
       if (!btn || !menu) return;
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function() {
         var open = menu.classList.toggle('is-open');
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
