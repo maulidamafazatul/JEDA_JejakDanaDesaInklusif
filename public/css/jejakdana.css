@@ -8,6 +8,7 @@ h2{font-size:1.2rem}h3{font-size:1.05rem}
 a{color:var(--teal)}a:hover{color:var(--teal-d)}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+
 .nav,main,.foot{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font:700 1.3rem 'Bricolage Grotesque',sans-serif;color:var(--ink);text-decoration:none}
@@ -24,7 +25,10 @@ main{padding-bottom:48px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:24px}
 .card.flag,.flagbox{border-color:#F0D9A8}
 .mute{color:var(--mute)}.small{font-size:.875rem}.teal{color:var(--teal)}.warnt{color:var(--warn)}
-.hero{padding:32px 0 24px}.hero h1{margin:8px 0 12px;max-width:16ch}
+.hero{padding:48px 40px;margin-top:8px;margin-bottom:24px;border-radius:16px;color:#fff;background:linear-gradient(90deg,rgba(18,38,58,.88) 0%,rgba(18,38,58,.55) 55%,rgba(18,38,58,.25) 100%),url('/img/hero-desa-1600.webp') center 65%/cover,var(--navy)}
+.hero h1{margin:8px 0 12px;max-width:16ch}
+.hero .lead,.hero .mute{color:#E3ECE8}
+.hero .btn.ghost{color:#fff;border-color:#fff}.hero .btn.ghost:hover{background:rgba(255,255,255,.15);color:#fff}
 .lead{font-size:1.1rem;color:var(--mute);max-width:62ch;margin:8px 0 16px}
 .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .chip{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--teal-l);color:var(--teal-d)}
@@ -97,10 +101,128 @@ a.trow.plain:hover{color:var(--teal)}
 .pin{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:700;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);background:var(--teal)}
 .pin.t1{background:#55626F}.pin.t4{background:var(--navy)}
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;padding-bottom:32px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
+
+/* ===== Animasi ===== */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.tampil{opacity:1;transform:none}
+.btn{transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.proyek-card,.stage{transition:border-color .2s,transform .2s,box-shadow .2s}
+.proyek-card:hover,.stage:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(18,38,58,.08)}
+@keyframes isi{from{width:0}}
+.bar i{animation:isi 1s ease-out}
+
 @media (max-width:900px){
  .metrics,.grid3,.cols,.detail,.mapwrap,.vs,.two,.stages{grid-template-columns:1fr}
  .lrow{grid-template-columns:1fr}
  .brow{grid-template-columns:1fr 44px}.brow span{grid-column:1/-1}
  .peta{height:420px}
+ .hero{padding:32px 20px;background:linear-gradient(180deg,rgba(18,38,58,.85),rgba(18,38,58,.6)),url('/img/hero-desa-1600.webp') center/cover,var(--navy)}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+ *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ .js .reveal{opacity:1;transform:none}
+}
+
+/*Navbar*/
+html{scroll-padding-top:88px}
+header.nav{
+  position:sticky;top:0;z-index:1000;
+  max-width:none;
+  padding-left:max(24px,calc((100vw - 1200px)/2 + 24px));
+  padding-right:max(24px,calc((100vw - 1200px)/2 + 24px));
+  background:rgba(242,245,243,.55);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid rgba(18,38,58,.08);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header.nav{background:rgba(242,245,243,.96)}
+}
+@media (max-width:900px){
+  header.nav{min-height:64px;padding-top:8px;padding-bottom:8px}
+  header.nav nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;white-space:nowrap}
+}
+
+/*lebar*/
+:root{--w:1320px}
+.nav,main,.foot{max-width:var(--w)}
+header.nav{
+  max-width:none;
+  padding-left:max(24px,calc((100vw - var(--w))/2 + 24px));
+  padding-right:max(24px,calc((100vw - var(--w))/2 + 24px));
+}
+@media (min-width:1400px){
+  body{font-size:17px}
+  .peta{height:680px}
+}
+
+/* ===== Latar foto sawah asli (tanpa lapisan putih / blur) ===== */
+:root{--gelap:0}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    linear-gradient(rgba(10,20,30,var(--gelap)),rgba(10,20,30,var(--gelap))),
+    url('/img/hero-desa-1600.webp') center/cover no-repeat;
+  transform-origin:center 60%;
+  animation:zoomPelan 40s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes zoomPelan{from{transform:scale(1)}to{transform:scale(1.1)}}
+@media (max-width:900px){
+  body::before{
+    background:
+      linear-gradient(rgba(10,20,30,var(--gelap)),rgba(10,20,30,var(--gelap))),
+      url('/img/hero-desa-800.webp') center/cover no-repeat;
+    animation:none;
+  }
+}
+
+/* Teks yang langsung di atas foto diberi label putih agar terbaca */
+main>h1,main>.h1s,main>.lead,main>p{
+  display:table;max-width:min(100%,70ch);
+  background:rgba(255,255,255,.92);padding:6px 14px;border-radius:10px;
+}
+.filters{background:rgba(255,255,255,.92);padding:16px;border-radius:12px}
+
+/* Hero: panel gelap transparan (tanpa blur) + teks muncul bertahap */
+.hero{background:rgba(18,38,58,.72)}
+@keyframes naik{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero>*{animation:naik .7s ease both}
+.hero>*:nth-child(2){animation-delay:.1s}
+.hero>*:nth-child(3){animation-delay:.2s}
+.hero>*:nth-child(4){animation-delay:.3s}
+
+/* Footer tetap terbaca */
+.foot{background:rgba(255,255,255,.92);border-radius:12px 12px 0 0}
+
+@media (prefers-reduced-motion:reduce){
+  body::before,.hero>*{animation:none}
+}
+
+/*Tombol: lebih terang */
+.btn:not(.ghost){transition:background .2s,color .2s,transform .2s}
+.btn:not(.ghost):hover{background:#0E8271;color:#fff}
+.btn:not(.ghost):active{background:var(--teal-l);color:var(--teal-d);transform:translateY(1px)}
+
+/* ===== Gerakan latar lebih terlihat (zoom + geser pelan) ===== */
+@keyframes zoomPelan{
+    0%{transform:scale(1) translate(0,0)}
+    100%{transform:scale(1.25) translate(-2%,-2%)}
+  }
+  @media (min-width:901px){
+    body::before{animation:zoomPelan 30s ease-in-out infinite alternate}
+  }
+  @media (prefers-reduced-motion:reduce){
+    body::before{animation:none}
+  }
+
+  /*Tampilan transparan: judul tanpa label, kartu tembus pandang*/
+:root{--gelap:.25;--kartu:.82}
+
+/* Judul dan teks pengantar langsung di atas foto (tanpa kotak putih) */
+main>h1,main>.h1s,main>.lead,main>p{
+  display:block;background:none;padding:0;border-radius:0;max-width:none;
+  color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.6);
+}
+

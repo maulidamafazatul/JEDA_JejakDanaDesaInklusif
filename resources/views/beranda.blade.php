@@ -4,11 +4,10 @@
 @section('content')
 <section class="hero">
     <p class="mute">Kelurahan {{ config('jejakdana.kelurahan') }} · Kec. {{ config('jejakdana.kecamatan') }} · TA {{ config('jejakdana.tahun') }}</p>
-    <h1>Ke mana uang kelurahan kita?</h1>
+    <h1>Setiap rupiah <br>punya jejak.</br></h1>
     <p class="lead">Ikuti setiap proyek dari rencana sampai uji publik, lalu bandingkan dengan kondisi di lapangan.</p>
     <div class="row">
         <a class="btn" href="{{ route('proyek.index') }}">Jelajahi proyek</a>
-        <span class="chip warn">Data simulasi untuk prototipe</span>
     </div>
 </section>
 
