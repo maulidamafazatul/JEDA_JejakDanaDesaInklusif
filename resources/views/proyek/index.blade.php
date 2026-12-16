@@ -76,7 +76,6 @@
     }
   </style>
   <div id="jelajah">
-    @include('partials.kembali', ['url' => route('beranda'), 'label' => 'Kembali ke Beranda'])
     <div class="page-head">
       <h1 class="h1s">Jelajah proyek</h1>
       <p class="lead">Telusuri seluruh proyek kelurahan berdasarkan bidang, tahap pengerjaan, atau nama pelaksana.</p>
