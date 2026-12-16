@@ -18,7 +18,6 @@ Route::get('/proyek/{proyek}', [ProyekController::class, 'show'])->name('proyek.
 Route::get('/peta', PetaController::class)->name('peta');
 
 Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
-Route::get('/lacak', [LaporanController::class, 'lacak'])->name('laporan.lacak');
 
 // Kirim laporan: hanya warga. Admin dialihkan ke daftar verifikasi.
 Route::middleware(BukanAdmin::class)->group(function () {
