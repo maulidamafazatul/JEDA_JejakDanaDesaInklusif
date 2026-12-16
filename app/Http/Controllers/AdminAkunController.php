@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Admin;
+use App\Models\Pengaturan;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 
 class AdminAkunController extends Controller
 {
@@ -16,23 +16,25 @@ class AdminAkunController extends Controller
         ]);
     }
 
+    /** Mengganti kata sandi BERSAMA: berlaku untuk semua staf. */
     public function ubahPassword(Request $request)
     {
-        $admin = $request->attributes->get('admin');
-
         $request->validate([
             'password_lama' => ['required', 'string'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', 'min:8', 'max:72', 'confirmed'],
+        ], [
+            'password.min' => 'Kata sandi baru minimal 8 karakter.',
+            'password.confirmed' => 'Pengulangan kata sandi baru tidak sama.',
         ]);
 
-        if (! Hash::check($request->input('password_lama'), $admin->password)) {
+        if (! Pengaturan::sandiStafCocok($request->input('password_lama'))) {
             return back()->withErrors(['password_lama' => 'Kata sandi lama salah.']);
         }
 
-        $admin->update(['password' => Hash::make($request->input('password'))]);
+        Pengaturan::ubahSandiStaf($request->input('password'));
         $request->session()->regenerate();
 
-        return back()->with('status', 'Kata sandi berhasil diperbarui.');
+        return back()->with('status', 'Kata sandi bersama diperbarui. Semua staf memakai kata sandi baru ini.');
     }
 
     public function tambah(Request $request)
@@ -40,16 +42,19 @@ class AdminAkunController extends Controller
         $data = $request->validate([
             'nama' => ['required', 'string', 'max:60'],
             'username' => ['required', 'alpha_dash', 'max:40', 'unique:admins,username'],
-            'password' => ['required', 'string', 'min:8'],
+            'email' => ['nullable', 'email', 'max:80'],
         ]);
 
-        Admin::create([
-            'nama' => $data['nama'],
-            'username' => $data['username'],
-            'password' => Hash::make($data['password']),
-        ]);
+        Admin::create($data);
 
-        return back()->with('status', 'Admin baru ditambahkan.');
+        return back()->with('status', 'Staf baru ditambahkan. Beri tahu username dan kata sandi bersama.');
+    }
+
+    public function setujui(Admin $admin)
+    {
+        $admin->update(['status' => 'aktif']);
+
+        return back()->with('status', 'Akun '.$admin->username.' disetujui dan sekarang bisa masuk.');
     }
 
     public function hapus(Request $request, Admin $admin)
@@ -58,8 +63,8 @@ class AdminAkunController extends Controller
             return back()->withErrors(['hapus' => 'Anda tidak bisa menghapus akun sendiri.']);
         }
 
-        $admin->delete(); // sesi admin yang dihapus otomatis tidak berlaku lagi
+        $admin->delete();
 
-        return back()->with('status', 'Admin dihapus.');
+        return back()->with('status', 'Staf dihapus.');
     }
 }
