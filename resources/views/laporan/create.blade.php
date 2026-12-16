@@ -201,9 +201,19 @@
     }
   </style>
   <div id="kirim-bukti">
+<<<<<<< HEAD
+    @include('partials.kembali', ['url' => route('laporan.index'), 'label' => 'Kembali'])
+    <div class="page-head">
+      <h1 class="h1s">Kirim bukti lapangan</h1>
+      <p class="lead">Laporkan kondisi proyek di sekitar Anda dengan foto dan catatan singkat.</p>
+    </div>
+    <div class="detail">
+      <form class="card form" method="post" action="{{ route('laporan.store') }}" enctype="multipart/form-data" novalidate>
+=======
     <div class="kb-wrap">
       <form class="card form" method="post" action="{{ route('laporan.store') }}" enctype="multipart/form-data"
         novalidate>
+>>>>>>> origin/main
         @csrf
 
         <div class="kb-head">

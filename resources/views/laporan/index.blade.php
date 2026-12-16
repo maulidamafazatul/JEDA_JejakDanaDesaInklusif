@@ -21,6 +21,14 @@
       --utama: #0f6b5c
     }
 
+<<<<<<< HEAD
+@include('partials.kembali', ['url' => route('beranda'), 'label' => 'Kembali ke Beranda'])
+<div class="page-head">
+    <h1 class="h1s">Pusat laporan warga</h1>
+    <p class="lead">Pantau laporan kondisi lapangan dari warga dan tanggapan resmi kelurahan.</p>
+</div>
+<section class="metrics">
+=======
     .lw-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -280,6 +288,7 @@
 
   <h1 class="h1s">Pusat laporan warga</h1>
   <section class="metrics">
+>>>>>>> origin/main
     <div class="card"><span class="mute">Total laporan</span><strong class="big">{{ $total }}</strong></div>
     <div class="card"><span class="mute">Sesuai</span><strong class="big teal">{{ $sesuai }}</strong></div>
     <div class="card"><span class="mute">Tidak Sesuai</span><strong class="big warnt">{{ $tidak }}</strong>
