@@ -441,14 +441,16 @@
             </div>
           </div>
 
-          @if ($proyek->ssh)
+          @if ($proyek->ssh && $proyek->harga_satuan)
             <div class="pair">
               <div>
                 <span class="mute small">Volume &amp; Harga Satuan Proyek</span>
-                <strong class="big">{{ Fmt::full($proyek->harga_satuan) }} /{{ $proyek->satuan }}</strong>
-                <span class="mute small">
-                  Volume: {{ rtrim(rtrim(number_format($proyek->volume, 2, ',', '.'), '0'), ',') }} {{ $proyek->satuan }}
-                </span>
+                <strong class="big">{{ Fmt::full($proyek->harga_satuan) }} /{{ $proyek->satuan ?? $proyek->ssh->satuan }}</strong>
+                @if ($proyek->volume !== null)
+                  <span class="mute small">
+                    Volume: {{ rtrim(rtrim(number_format((float) $proyek->volume, 2, ',', '.'), '0'), ',') }} {{ $proyek->satuan ?? $proyek->ssh->satuan }}
+                  </span>
+                @endif
               </div>
               <div>
                 <span class="mute small">Standar Satuan Harga (Acuan)</span>
@@ -457,15 +459,19 @@
               </div>
             </div>
             @php($selisih = $proyek->selisihHarga())
-            <div class="rab-note {{ $proyek->labelClass() === 'warn' ? 'warn' : '' }}">
-              @if ($selisih !== null && $selisih <= 0)
-                <strong>Penjelasan sederhana:</strong> Harga satuan proyek ini lebih rendah atau sama dengan standar acuan ({{ $selisih }}%).
-              @elseif ($selisih !== null && $selisih <= config('jejakdana.ambang_wajar'))
-                <strong>Penjelasan sederhana:</strong> Harga satuan proyek masih dalam batas wajar (+{{ $selisih }}% dari standar acuan).
-              @else
-                <strong>Perlu perhatian warga:</strong> Harga satuan lebih tinggi {{ $selisih }}% dari standar acuan. Ini sinyal awal untuk dicek bersama, bukan vonis, karena bisa dipengaruhi spesifikasi khusus di lapangan.
-              @endif
-            </div>
+            @if ($selisih !== null)
+              <div class="rab-note {{ $proyek->labelClass() === 'warn' ? 'warn' : '' }}">
+                @if ($selisih <= 0)
+                  <strong>Penjelasan sederhana:</strong> Harga satuan proyek ini lebih rendah atau sama dengan standar acuan ({{ $selisih }}%).
+                @elseif ($selisih <= config('jejakdana.ambang_wajar'))
+                  <strong>Penjelasan sederhana:</strong> Harga satuan proyek masih dalam batas wajar (+{{ $selisih }}% dari standar acuan).
+                @else
+                  <strong>Perlu perhatian warga:</strong> Harga satuan lebih tinggi {{ $selisih }}% dari standar acuan. Ini sinyal awal untuk dicek bersama, bukan vonis, karena bisa dipengaruhi spesifikasi khusus di lapangan.
+                @endif
+              </div>
+            @endif
+          @elseif ($proyek->ssh)
+            <p class="mute" style="margin-top:8px">Acuan standar harga: {{ $proyek->ssh->uraian }} ({{ Fmt::full($proyek->ssh->harga) }} /{{ $proyek->ssh->satuan }}). Harga satuan proyek belum diisi.</p>
           @else
             <p class="mute" style="margin-top:8px">Proyek ini berupa paket kegiatan menyeluruh, sehingga anggaran tidak dipecah per satuan ukuran.</p>
           @endif

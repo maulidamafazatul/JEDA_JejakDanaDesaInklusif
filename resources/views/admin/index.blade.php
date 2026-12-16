@@ -211,9 +211,11 @@
 @endpush
 
 @section('content')
-  <div class="ad-top">
+  @include('partials.kembali', ['url' => route('beranda'), 'label' => 'Kembali ke Beranda'])
+
+  <div class="page-head ad-top" style="margin-bottom:20px">
     <div>
-      <p class="ad-hello">Halo, {{ request()->attributes->get('admin')?->nama ?? 'Admin' }}</p>
+      <p class="ad-hello" style="color:#42565c">Halo, {{ request()->attributes->get('admin')?->nama ?? 'Admin' }}</p>
       <h1 class="h1s" style="margin:0">Panel admin</h1>
     </div>
     <div class="ad-actions">
@@ -265,11 +267,29 @@
   </section>
 
   <section class="ad-card">
-    <h2 class="ad-h2">Kelola proyek</h2>
+    <div class="ad-split" style="margin-bottom:8px">
+      <div>
+        <h2 class="ad-h2" style="margin:0">Kelola proyek ({{ $proyek->count() }})</h2>
+        <p class="mute small" style="margin:4px 0 0">Pilih proyek untuk memperbarui progres tahap, dokumen, RAB, atau pencairan dana.</p>
+      </div>
+      <a class="btn" href="{{ route('admin.proyek.create') }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:6px">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        Tambah Proyek Baru
+      </a>
+    </div>
     <div class="ad-list">
-      @foreach ($proyek as $p)
+      @forelse ($proyek as $p)
         <a class="ad-row" href="{{ route('admin.proyek', $p) }}">
-          <b>{{ $p->nama }}</b>
+          <div>
+            <b>{{ $p->nama }}</b>
+            <div class="mute small" style="margin-top:2px">
+              {{ $p->bidang->nama ?? '-' }} · Terserap {{ Fmt::rp($p->terserap()) }} dari {{ Fmt::rp($p->pagu) }}
+            </div>
+          </div>
           <span class="ad-meta">
             <span class="ad-tahap">Tahap {{ $p->tahap_aktif }}</span>
             <span>{{ $p->pelaksana->nama }}</span>
@@ -279,7 +299,9 @@
             </svg>
           </span>
         </a>
-      @endforeach
+      @empty
+        <p class="mute" style="padding:14px 8px;margin:0">Belum ada proyek. Klik "Tambah Proyek Baru" untuk memulai.</p>
+      @endforelse
     </div>
   </section>
 @endsection
