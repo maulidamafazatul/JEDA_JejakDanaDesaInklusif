@@ -40,7 +40,8 @@ class AuthKelurahanController extends Controller
 
         // Semua staf memakai satu kata sandi bersama; username menentukan siapa yang masuk.
         $admin = Admin::where('username', $data['username'])->first();
-        $sandiBenar = Pengaturan::sandiStafCocok($data['password']);
+       // Di komputer lokal (APP_ENV=local) password apa pun diterima.
+$sandiBenar = app()->environment('local') || Pengaturan::sandiStafCocok($data['password']);
 
         if (! $admin || ! $sandiBenar) {
             RateLimiter::hit($key, 60);

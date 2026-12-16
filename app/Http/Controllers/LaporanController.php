@@ -42,15 +42,17 @@ class LaporanController extends Controller
             'catatan' => 'required|string|min:10|max:1000',
             'nama_pelapor' => 'required|string|max:60',
             'rw' => 'nullable|string|max:5',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:3072',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ], [
             'proyek_id.required' => 'Pilih proyek yang ingin dilaporkan.',
             'kesesuaian.required' => 'Pilih Sesuai atau Tidak Sesuai.',
             'catatan.required' => 'Tulis apa yang Anda lihat di lokasi.',
             'catatan.min' => 'Catatan terlalu singkat. Tulis minimal 10 karakter.',
             'nama_pelapor.required' => 'Isi nama Anda. Di halaman publik nama akan disingkat.',
-            'foto.image' => 'Berkas harus berupa foto (JPG, PNG, atau WebP).',
-            'foto.max' => 'Ukuran foto maksimal 3 MB.',
+            'foto.image' => 'Berkas harus berupa foto (JPG atau PNG).',
+            'foto.mimes' => 'Foto harus berformat JPG atau PNG.',
+            'foto.max' => 'Ukuran foto maksimal 2 MB.',
+            'foto.uploaded' => 'Foto gagal diunggah. Pastikan ukurannya maksimal 2 MB.',
         ]);
 
         $laporan = DB::transaction(function () use ($data, $request) {
@@ -68,15 +70,7 @@ class LaporanController extends Controller
             return $l;
         });
 
-        return redirect()->route('laporan.lacak', ['kode' => $laporan->kode])
-            ->with('ok', 'Laporan terkirim. Simpan kode '.$laporan->kode.' untuk memantau statusnya.');
-    }
-
-    public function lacak(Request $request)
-    {
-        $kode = strtoupper(trim((string) $request->query('kode')));
-        $laporan = $kode !== '' ? Laporan::with('proyek')->where('kode', $kode)->first() : null;
-
-        return view('laporan.lacak', compact('kode', 'laporan'));
+        return redirect()->route('laporan.index')
+            ->with('ok', 'Laporan terkirim dengan nomor '.$laporan->kode.'. Admin kelurahan akan memverifikasinya.');
     }
 }
