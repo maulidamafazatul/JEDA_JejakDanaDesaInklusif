@@ -6,7 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Admin extends Model
 {
-    protected $fillable = ['nama', 'username', 'password'];
+    protected $fillable = ['nama', 'username', 'email', 'status'];
 
-    protected $hidden = ['password'];
+    public function aktif(): bool
+    {
+        return $this->status === 'aktif';
+    }
 }

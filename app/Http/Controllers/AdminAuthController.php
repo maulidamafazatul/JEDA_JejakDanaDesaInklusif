@@ -2,17 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Str;
 
 class AdminAuthController extends Controller
 {
     public function form(Request $request)
     {
-        if ($request->session()->has('admin_id')) {
+        if ($request->session()->get('is_petugas_kelurahan') === true) {
             return redirect()->route('admin.index');
         }
 
@@ -22,38 +19,41 @@ class AdminAuthController extends Controller
     public function login(Request $request)
     {
         $data = $request->validate([
-            'username' => ['required', 'string', 'max:40'],
             'password' => ['required', 'string'],
+        ], [
+            'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
-        $key = 'admin-login:'.Str::lower($data['username']).'|'.$request->ip();
+        $key = 'admin-login:'.$request->ip();
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
             $detik = RateLimiter::availableIn($key);
 
-            return back()->withInput($request->only('username'))
-                ->withErrors(['password' => "Terlalu banyak percobaan. Coba lagi dalam {$detik} detik."]);
+            return back()->withErrors([
+                'password' => "Terlalu banyak percobaan. Coba lagi dalam {$detik} detik.",
+            ]);
         }
 
-        $admin = Admin::where('username', $data['username'])->first();
+        $sharedPassword = config('services.kelurahan.password', env('KELURAHAN_SHARED_PASSWORD'));
 
-        if (! $admin || ! Hash::check($data['password'], $admin->password)) {
+        if (! is_string($sharedPassword) || $sharedPassword === '' || ! hash_equals($sharedPassword, $data['password'])) {
             RateLimiter::hit($key, 60);
 
-            return back()->withInput($request->only('username'))
-                ->withErrors(['password' => 'Username atau kata sandi salah.']);
+            return back()->withErrors([
+                'password' => 'Kata sandi yang Anda masukkan salah.',
+            ]);
         }
 
         RateLimiter::clear($key);
         $request->session()->regenerate(); // cegah session fixation
-        $request->session()->put('admin_id', $admin->id);
+        $request->session()->put('is_petugas_kelurahan', true);
 
         return redirect()->intended(route('admin.index'));
     }
 
     public function logout(Request $request)
     {
-        $request->session()->forget('admin_id');
+        $request->session()->forget('is_petugas_kelurahan');
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

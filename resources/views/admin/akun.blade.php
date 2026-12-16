@@ -2,9 +2,10 @@
 @section('title', 'Admin: akun')
 
 @php
-  $lain = $admins->where('id', '!=', $saya->id);
-  $bukaTambah = old('nama') !== null || old('username') !== null;
-  $bukaSandi = $errors->has('password_lama') || ($errors->has('password') && !$bukaTambah);
+  $lain = $admins->where('id', '!=', $saya->id)->where('status', 'aktif');
+  $menunggu = $admins->where('status', 'menunggu');
+  $bukaTambah = old('nama') !== null || old('username') !== null || old('email') !== null;
+  $bukaSandi = $errors->has('password_lama') || $errors->has('password');
 @endphp
 
 @push('head')
@@ -324,7 +325,7 @@
                 <rect x="4" y="10.5" width="16" height="10" rx="2.5" />
                 <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
               </svg>
-              Ganti kata sandi
+              Ganti kata sandi bersama
             </span>
             <svg class="ak-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -333,6 +334,7 @@
           </summary>
           <form class="ak-form" method="post" action="{{ route('admin.akun.password') }}">
             @csrf @method('PATCH')
+            <p class="ak-hint">Kata sandi ini dipakai oleh semua staf. Setelah diganti, semua staf harus memakai yang baru.</p>
             <label class="ak-field">Kata sandi lama
               <input type="password" name="password_lama" required autocomplete="current-password">
               @error('password_lama')
@@ -364,7 +366,7 @@
                 <path d="M3 20c0-3.3 3.1-5.5 7-5.5" />
                 <path d="M18 14v6M15 17h6" />
               </svg>
-              Tambah admin
+              Tambah staf
             </span>
             <svg class="ak-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -387,28 +389,41 @@
                 @enderror
               </label>
             </div>
-            <label class="ak-field">Kata sandi awal <span class="ak-hint">minimal 8 karakter</span>
-              <input type="password" name="password" required autocomplete="new-password">
-              @if ($bukaTambah)
-                @error('password')
-                  <span class="ak-fe">{{ $message }}</span>
-                @enderror
-              @endif
+            <label class="ak-field">Email <span class="ak-hint">opsional</span>
+              <input type="email" name="email" value="{{ old('email') }}" maxlength="80" autocomplete="off">
+              @error('email')
+                <span class="ak-fe">{{ $message }}</span>
+              @enderror
             </label>
-            <button class="ak-save" type="submit">Tambah admin</button>
+            <button class="ak-save" type="submit">Tambah staf</button>
           </form>
         </details>
       </div>
 
+      @if ($menunggu->isNotEmpty())
+        <div class="ak-lain">
+          <h2>Menunggu persetujuan</h2>
+          @foreach ($menunggu as $a)
+            <div class="ak-row">
+              <span><b>{{ $a->nama }}</b><small>{{ '@' . $a->username }}{{ $a->email ? ' · '.$a->email : '' }}</small></span>
+              <span style="display:flex;gap:8px">
+                <form method="post" action="{{ route('admin.akun.setujui', $a) }}">@csrf<button class="ak-save" type="submit" style="padding:6px 14px">Setujui</button></form>
+                <form method="post" action="{{ route('admin.akun.destroy', $a) }}" onsubmit="return confirm('Tolak pendaftaran {{ $a->username }}?')">@csrf @method('DELETE')<button class="ak-del" type="submit">Tolak</button></form>
+              </span>
+            </div>
+          @endforeach
+        </div>
+      @endif
+
       {{-- Admin lain: hanya tampil kalau ada, supaya akun lain tetap bisa dihapus --}}
       @if ($lain->isNotEmpty())
         <div class="ak-lain">
-          <h2>Admin lain</h2>
+          <h2>Staf lain</h2>
           @foreach ($lain as $a)
             <div class="ak-row">
               <span><b>{{ $a->nama }}</b><small>{{ '@' . $a->username }}</small></span>
               <form method="post" action="{{ route('admin.akun.destroy', $a) }}"
-                onsubmit="return confirm('Hapus admin {{ $a->username }}?')">
+                onsubmit="return confirm('Hapus staf {{ $a->username }}?')">
                 @csrf @method('DELETE')
                 <button class="ak-del" type="submit">Hapus</button>
               </form>

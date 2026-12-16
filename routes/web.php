@@ -1,8 +1,8 @@
 <?php
 
 use App\Http\Controllers\AdminAkunController;
-use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AuthKelurahanController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PetaController;
@@ -30,13 +30,17 @@ Route::view('/metodologi', 'metodologi')->name('metodologi');
 
 // ===== ADMIN KELURAHAN =====
 Route::prefix('admin')->name('admin.')->group(function () {
-    // Login terpisah dari warga
-    Route::get('/masuk', [AdminAuthController::class, 'form'])->name('login');
-    Route::post('/masuk', [AdminAuthController::class, 'login'])->middleware('throttle:5,1')->name('login.post');
+    // Login terpisah dari warga (satu kata sandi bersama petugas kelurahan)
+    Route::get('/masuk', [AuthKelurahanController::class, 'showLoginForm'])->name('login');
+    Route::post('/masuk', [AuthKelurahanController::class, 'login'])->middleware('throttle:5,1')->name('login.post');
+
+    // Pendaftaran staf: akun menunggu persetujuan staf aktif
+    Route::get('/daftar', [AuthKelurahanController::class, 'showRegisterForm'])->name('register');
+    Route::post('/daftar', [AuthKelurahanController::class, 'register'])->middleware('throttle:5,1')->name('register.post');
 
     // Wajib login admin
     Route::middleware(AdminOnly::class)->group(function () {
-        Route::post('/keluar', [AdminAuthController::class, 'logout'])->name('logout');
+        Route::post('/keluar', [AuthKelurahanController::class, 'logout'])->name('logout');
 
         Route::get('/', [AdminController::class, 'index'])->name('index');
         Route::get('/laporan', [AdminController::class, 'laporan'])->name('laporan');
@@ -50,6 +54,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/akun', [AdminAkunController::class, 'index'])->name('akun');
         Route::patch('/akun/password', [AdminAkunController::class, 'ubahPassword'])->name('akun.password');
         Route::post('/akun', [AdminAkunController::class, 'tambah'])->name('akun.store');
+        Route::post('/akun/{admin}/setujui', [AdminAkunController::class, 'setujui'])->name('akun.setujui');
         Route::delete('/akun/{admin}', [AdminAkunController::class, 'hapus'])->name('akun.destroy');
     });
 });

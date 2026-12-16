@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Masuk admin')
+@section('title', 'Masuk staf kelurahan')
 
 @push('head')
   <style>
@@ -94,31 +94,37 @@
     }
 
     .lg-input.has-toggle input {
-      padding-right: 76px;
+      padding-right: 48px;
     }
 
     .lg-toggle {
       position: absolute;
-      right: 6px;
+      right: 8px;
       top: 50%;
       transform: translateY(-50%);
       border: 0;
       background: transparent;
-      color: #0b6b5c;
-      font: inherit;
-      font-size: .82rem;
-      font-weight: 600;
-      padding: 8px 10px;
+      color: #5b6b78;
+      display: grid;
+      place-items: center;
+      padding: 7px;
       border-radius: 8px;
       cursor: pointer;
+      transition: color .15s, background .15s;
     }
 
     .lg-toggle:hover {
+      color: #0b6b5c;
       background: rgba(11, 107, 92, .08);
     }
 
     .lg-toggle:focus-visible {
       outline: 2px solid #0b6b5c;
+    }
+
+    .lg-toggle svg {
+      width: 20px;
+      height: 20px;
     }
 
     .lg-error {
@@ -203,8 +209,8 @@
             <circle cx="12" cy="15.5" r="1.2" fill="currentColor" />
           </svg>
         </div>
-        <h1 class="lg-title">Masuk admin kelurahan</h1>
-        <p class="lg-sub">Khusus petugas kelurahan untuk memverifikasi laporan dan mengelola proyek.</p>
+        <h1 class="lg-title">Masuk staf kelurahan</h1>
+        <p class="lg-sub">Masuk dengan username Anda dan kata sandi bersama staf kelurahan.</p>
       </div>
 
       <form class="lg-form" method="post" action="{{ route('admin.login.post') }}">
@@ -216,26 +222,38 @@
           </div>
         @endif
 
-        <label class="lg-field">Username
+        <label class="lg-field" for="lg-user">Username
           <span class="lg-input">
-            <input name="username" value="{{ old('username') }}" required maxlength="40" autocomplete="username" autofocus
-              placeholder="admin">
+            <input id="lg-user" type="text" name="username" value="{{ old('username') }}" required autofocus
+              autocomplete="username" maxlength="40" placeholder="mis. admin">
           </span>
         </label>
 
-        <label class="lg-field">Kata sandi
+        <label class="lg-field" for="lg-pass">Kata sandi
           <span class="lg-input has-toggle">
             <input id="lg-pass" type="password" name="password" required autocomplete="current-password"
               placeholder="Masukkan kata sandi">
             <button class="lg-toggle" type="button" id="lg-toggle" aria-controls="lg-pass"
-              aria-pressed="false">Lihat</button>
+              aria-label="Tampilkan atau sembunyikan kata sandi" aria-pressed="false">
+              <svg id="lg-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                <path
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7Z" />
+              </svg>
+              <svg id="lg-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+                <path
+                  d="M13.875 18.825A10.05 10.05 0 0 1 12 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 0 1 1.563-3.029m5.858.908a3 3 0 1 1 4.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532 3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0 1 12 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 0 1-4.132 5.411m0 0L21 21" />
+              </svg>
+            </button>
           </span>
         </label>
 
         <button class="lg-btn" type="submit">Masuk</button>
       </form>
 
-      <p class="lg-foot"><a href="{{ route('beranda') }}">&larr; Kembali</a></p>
+      <p class="lg-foot">Belum punya akun? <a href="{{ route('admin.register') }}">Daftar sekarang</a><br>Lupa kata sandi? Hubungi admin kelurahan.<br><a href="{{ route('beranda') }}">&larr; Kembali</a></p>
     </div>
   </div>
 @endsection
@@ -245,11 +263,14 @@
     (function() {
       var input = document.getElementById('lg-pass');
       var btn = document.getElementById('lg-toggle');
-      if (!input || !btn) return;
+      var eyeOpen = document.getElementById('lg-eye-open');
+      var eyeClosed = document.getElementById('lg-eye-closed');
+      if (!input || !btn || !eyeOpen || !eyeClosed) return;
       btn.addEventListener('click', function() {
         var show = input.type === 'password';
         input.type = show ? 'text' : 'password';
-        btn.textContent = show ? 'Sembunyikan' : 'Lihat';
+        eyeOpen.style.display = show ? 'none' : '';
+        eyeClosed.style.display = show ? '' : 'none';
         btn.setAttribute('aria-pressed', show ? 'true' : 'false');
       });
     })();
