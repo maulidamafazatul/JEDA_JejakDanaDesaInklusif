@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminAkunController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthKelurahanController;
 use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\FotoController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PetaController;
 use App\Http\Controllers\ProyekController;
@@ -18,6 +19,10 @@ Route::get('/proyek/{proyek}', [ProyekController::class, 'show'])->name('proyek.
 Route::get('/peta', PetaController::class)->name('peta');
 
 Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+
+// Foto bukti warga. Publik hanya untuk laporan terverifikasi/ditindaklanjuti;
+// laporan menunggu/ditolak hanya bisa dilihat staf yang login (dicek di FotoController).
+Route::get('/foto/{laporan}', FotoController::class)->whereNumber('laporan')->name('laporan.foto');
 
 // Kirim laporan: hanya warga. Admin dialihkan ke daftar verifikasi.
 Route::middleware(BukanAdmin::class)->group(function () {
